@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<link href="raneem1.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg,#c7808c,#a1656e,#3b041f);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الحاوية */
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+
+/* الخلفية وراء كلمة Happy Birthday */
+.title {
+    font-family: 'Indie Flower', cursive;
+    font-size: 40px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+}
+.title span {
+    display: inline-block;
+    position: relative;
+    background: linear-gradient(45deg,#ff1493,#3a023a,#3f0c16,#ff1493);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease infinite;
+
+    /* إضافة خلفية شفافة خلف كل حرف */
+    padding: 5px 8px; /* مساحة صغيرة حول الحرف */
+    border-radius: 8px; /* حواف مستديرة للخلفية */
+    background-color: rgba(0,0,0,0.2); /* لون أسود شفاف */
+}
+
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* الصورة مربعة */
+.square-image img {
+    width: 340px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+@keyframes glitterMove {
+    0% {background-position: 0% 50%;}
+    100% {background-position: 100% 50%;}
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: floatUp linear forwards;
+    z-index: 5;
+}
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: 10px; top: 0; }
+
+@keyframes floatUp {
+    0% { transform: translate(0,0) rotate(45deg); opacity: 1; }
+    100% { transform: translate(var(--x), -100vh) rotate(405deg); opacity: 0; }
+}
+
+/* بالونات */
+.balloon {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background: red;
+    border-radius: 50% 50% 50% 50%;
+    animation: balloonUp linear forwards;
+    z-index: 5;
+}
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: #555;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes balloonUp {
+    0% { transform: translate(0,0); opacity:1; }
+    100% { transform: translate(var(--x), -100vh); opacity:0; }
+}
+
+/* طراطيع */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: confettiFall linear forwards;
+    z-index: 5;
+}
+.confetti::before, .confetti::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    border-radius: 50%;
+}
+.confetti::before { top: -5px; left: 0; }
+.confetti::after { left: 5px; top: 0; }
+
+@keyframes confettiFall {
+    0% { transform: translate(0,0) rotate(45deg); opacity:1; }
+    100% { transform: translate(var(--x), 100vh) rotate(405deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title" dir="ltr" onclick="celebrate()">
+    <span>H</span>
+    <span>a</span>
+    <span>p</span>
+    <span>p</span>
+    <span>y</span>
+    &nbsp;
+    <span>B</span>
+    <span>i</span>
+    <span>r</span>
+    <span>t</span>
+    <span>h</span>
+    <span>d</span>
+    <span>a</span>
+    <span>y</span>
+</div>
+
+<div class="square-image">
+    <img src="IMG_5895.png" alt="صورة الصفحة">
+</div>
+
+<div class="heart-container">
+  <div class="love-letter left"><span>i</span></div>
+  <a href="birthday-even.html" class="heart-btn"><span></span></a>
+  <div class="love-letter right"><span>u</span></div>
+</div>
+
+
+<div class="container">
+
+  <!-- حرف U على اليسار -->
+ 
+</div>
+
+</div>
+
+<script>
+function celebrate() {
+    const total = 40; // عدد العناصر لكل نوع
+
+    for(let i=0;i<total;i++){
+        // 💖 قلوب
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        const hx = Math.floor(Math.random()*window.innerWidth)-50;
+        heart.style.left = `${hx}px`;
+        heart.style.setProperty('--x', `${Math.floor(Math.random()*100-50)}px`);
+        heart.style.animationDuration = `${Math.random()*3+2}s`;
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(), 5000);
+
+        // 🎈 بالونات
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.background = `hsl(${Math.random()*360}, 80%, 60%)`; // لون عشوائي
+        const bx = Math.floor(Math.random()*window.innerWidth)-50;
+        balloon.style.left = `${bx}px`;
+        balloon.style.setProperty('--x', `${Math.floor(Math.random()*50-25)}px`);
+        balloon.style.animationDuration = `${Math.random()*4+3}s`;
+        document.body.appendChild(balloon);
+        setTimeout(()=>balloon.remove(), 6000);
+
+        // 🎉 طراطيع
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+        const cx = Math.floor(Math.random()*window.innerWidth)-50;
+        confetti.style.left = `${cx}px`;
+        confetti.style.setProperty('--x', `${Math.floor(Math.random()*100-50)}px`);
+        confetti.style.animationDuration = `${Math.random()*3+2}s`;
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>

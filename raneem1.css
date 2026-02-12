@@ -1,0 +1,54 @@
+/* حاوية القلب والحروف */
+.heart-container {
+    position: relative;
+    width: 150px; /* عرض مناسب */
+    margin: 0 auto; /* توسيط */
+    margin-top: 20px;
+    height: 50px; /* ارتفاع تقريبي للزر */
+}
+
+/* زر القلب */
+.heart-btn {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%) rotate(-45deg);
+    width: 45px;
+    height: 40px;
+    background: linear-gradient(45deg,#560330,#4d082a,#7b0127,#ff1493);
+    background-size: 300% 300%;
+    animation: glitterMove 3s infinite linear;
+    box-shadow: 0 6px 12px rgba(255,20,147,0.5);
+}
+
+/* الدوائر للزر */
+.heart-btn:before,
+.heart-btn:after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 40px;
+    background: inherit;
+    border-radius: 50%;
+}
+.heart-btn:before { top: -25px; left: 0; }
+.heart-btn:after { left: 22px; top: 0; }
+
+/* الحروف حول القلب */
+.love-letter {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Indie Flower', cursive;
+    font-size: 40px;
+}
+.love-letter.left { left: 0; }   /* U على اليسار */
+.love-letter.right { right: 0; }  /* i على اليمين */
+
+.love-letter span {
+    background: linear-gradient(45deg,#800044,#271c27,#120f0d,#ff1493);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease infinite;
+}
